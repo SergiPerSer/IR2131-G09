@@ -79,8 +79,9 @@ La respuesta sería más lenta. Con un periodo de 200 ms se realizan cinco actua
 Anotar los dos pares `light` y `brightness` observados en mensajes `/update/accepted`. Los valores deben copiarse de las capturas o de los mensajes reales de AWS; no pueden deducirse únicamente del enunciado.
 
   Mensaje                   `light`    `brightness`   `desiredLight`
-  ----------------------- ----------- -------------- ----------------
+
   Primera actualización    Pendiente    Pendiente       50
+  
   Segunda actualización    Pendiente    Pendiente       50
 
 **¿Qué información añade AWS en `/update/accepted` a la que publica el Argon?**
