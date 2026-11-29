@@ -80,9 +80,9 @@ Anotar los dos pares `light` y `brightness` observados en mensajes `/update/acce
 
   Mensaje                   `light`    `brightness`   `desiredLight`
 
-  Primera actualización    Pendiente    Pendiente       50
+  Primera actualización    27    255       50
   
-  Segunda actualización    Pendiente    Pendiente       50
+  Segunda actualización    62    0       50
 
 **¿Qué información añade AWS en `/update/accepted` a la que publica el Argon?**
 
