@@ -49,6 +49,7 @@ En la configuración de Mosquitto utilizada en la Práctica 2 no se exigía esa 
 Registrar en la tabla los valores observados en Particle Console. Los valores numéricos dependen del sensor, de la iluminación y de la posición del montaje, por lo que deben obtenerse experimentalmente.
 
   Condición del sensor     `light`    `brightness`
+  
   ---------------------- ----------- --------------
   Cubierto                Pendiente    Pendiente
   
