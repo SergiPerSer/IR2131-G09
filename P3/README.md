@@ -51,6 +51,7 @@ Registrar en la tabla los valores observados en Particle Console. Los valores nu
   Condición del sensor     `light`    `brightness`
   ---------------------- ----------- --------------
   Cubierto                Pendiente    Pendiente
+  
   Iluminado               Pendiente    Pendiente
 
 **¿Por qué `light` no llega siempre a la consigna?**
