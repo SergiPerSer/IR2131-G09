@@ -30,10 +30,6 @@ AWS IoT Core utiliza MQTT sobre TLS con autenticación mutua. El Argon necesita 
 
 En la configuración de Mosquitto utilizada en la Práctica 2 no se exigía esa autenticación mediante certificados; bastaba con conectarse a la dirección y al puerto del bróker.
 
-**3. Comprobación práctica.**
-
-Verificar en AWS IoT Core que llegan mensajes al tópico `IR2131/2627/G09/P3/aws/telemetry` y que `mqttReply` contiene `PING` después de recibirlo por `IR2131/2627/G09/P3/aws/command`. Esta comprobación debe documentarse con las evidencias reales del montaje.
-
 ## E02 - Regulación del LED según la luz ambiental
 
 **Estado:** Pendiente
