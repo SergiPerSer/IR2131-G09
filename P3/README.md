@@ -71,7 +71,8 @@ La respuesta sería más lenta. Con un periodo de 200 ms se realizan cinco actua
 
 ### Evidencias
 
--   ![Actualizaciones aceptadas de la sombra](evidencias/E03-shadow.png)
+-   ![Actualizaciones aceptadas de la sombra](evidencias/E03-shadow1.png)
+-   ![Actualizaciones aceptadas de la sombra](evidencias/E03-shadow2.png)
 
 ### Validación
 
