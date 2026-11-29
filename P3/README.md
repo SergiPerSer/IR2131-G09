@@ -42,7 +42,6 @@ En la configuración de Mosquitto utilizada en la Práctica 2 no se exigía esa 
 
 -   [Vídeo de la prueba con el sensor, el LED y la identificación del
     grupo](ENLACE_AL_VIDEO)
--   [Capturas adicionales](evidencias/)
 
 ### Validación
 
@@ -50,7 +49,6 @@ Registrar en la tabla los valores observados en Particle Console. Los valores nu
 
   Condición del sensor     `light`    `brightness`
   
-  ---------------------- ----------- --------------
   Cubierto                Pendiente    Pendiente
   
   Iluminado               Pendiente    Pendiente
