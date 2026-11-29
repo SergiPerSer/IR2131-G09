@@ -20,15 +20,19 @@
 
 ### Validación
 
--   Cambiando `CLIENT_ID` por otro valor, ¿qué ocurre con
-    `awsConnected`? ¿Qué parte de la política provoca ese
-    comportamiento?
--   ¿Por qué el Argon necesita un certificado y una clave para
-    conectarse a AWS IoT Core, mientras que no los necesitaba con
-    Mosquitto en la Práctica 2?
--   Comprobar que llegan mensajes al tópico
-    `IR2131/2627/G09/P3/aws/telemetry` y que `mqttReply` contiene el
-    mensaje `PING` recibido por `IR2131/2627/G09/P3/aws/command`.
+**1. Cambio de `CLIENT_ID`.**
+
+Al cambiar `CLIENT_ID` por un valor distinto del autorizado, AWS IoT Core rechaza la conexión y `awsConnected` permanece en `0`. La causa está en el recurso de la acción `iot:Connect` de la política, que restringe los identificadores de cliente permitidos. El identificador utilizado por el programa debe coincidir con el autorizado en el ARN del recurso `client/...`.
+
+**2. Certificado y clave frente a Mosquitto.**
+
+AWS IoT Core utiliza MQTT sobre TLS con autenticación mutua. El Argon necesita un certificado de dispositivo y su clave privada para demostrar su identidad, además del certificado CA raíz para verificar el servidor. La política asociada al certificado determina qué acciones puede realizar el dispositivo, por ejemplo conectarse, publicar o suscribirse.
+
+En la configuración de Mosquitto utilizada en la Práctica 2 no se exigía esa autenticación mediante certificados; bastaba con conectarse a la dirección y al puerto del bróker.
+
+**3. Comprobación práctica.**
+
+Verificar en AWS IoT Core que llegan mensajes al tópico `IR2131/2627/G09/P3/aws/telemetry` y que `mqttReply` contiene `PING` después de recibirlo por `IR2131/2627/G09/P3/aws/command`. Esta comprobación debe documentarse con las evidencias reales del montaje.
 
 ## E02 - Regulación del LED según la luz ambiental
 
@@ -46,16 +50,20 @@
 
 ### Validación
 
-Registrar en una tabla los valores de `light` y `brightness` con el
-sensor cubierto y con el sensor iluminado.
+Registrar en la tabla los valores observados en Particle Console. Los valores numéricos dependen del sensor, de la iluminación y de la posición del montaje, por lo que deben obtenerse experimentalmente.
 
   Condición del sensor     `light`    `brightness`
   ---------------------- ----------- --------------
   Cubierto                Pendiente    Pendiente
   Iluminado               Pendiente    Pendiente
 
-¿Por qué `light` no llega siempre a la consigna? ¿Qué cambiaría si
-`updateLight()` se ejecutase cada 2 segundos?
+**¿Por qué `light` no llega siempre a la consigna?**
+
+El valor medido depende de la luz ambiental y de la iluminación aportada por el propio LED. También influyen la resolución y el ruido del sensor, la conversión de la lectura analógica, los incrementos discretos del brillo y los límites del actuador (`brightness` entre 0 y 255). Por ello, el sistema puede estabilizarse cerca de la consigna sin alcanzar exactamente el valor solicitado.
+
+**¿Qué cambiaría si `updateLight()` se ejecutase cada 2 segundos?**
+
+La respuesta sería más lenta. Con un periodo de 200 ms se realizan cinco actualizaciones por segundo; con un periodo de 2 s solo se realizaría una cada dos segundos. El sistema tardaría más en compensar cambios de iluminación y en aproximarse al equilibrio, aunque la consigna no cambiaría.
 
 ## E03 - Publicación del estado en la sombra
 
@@ -67,21 +75,20 @@ sensor cubierto y con el sensor iluminado.
 
 ### Evidencias
 
--   ![Actualizaciones aceptadas de la sombra](evidencias/E03-shadow1.png)
--   ![Actualizaciones aceptadas de la sombra](evidencias/E03-shadow2.png)
+-   ![Actualizaciones aceptadas de la sombra](evidencias/E03-shadow.png)
 
 ### Validación
 
-Anotar los dos pares `light` y `brightness` observados en mensajes
-`/update/accepted`.
+Anotar los dos pares `light` y `brightness` observados en mensajes `/update/accepted`. Los valores deben copiarse de las capturas o de los mensajes reales de AWS; no pueden deducirse únicamente del enunciado.
 
   Mensaje                   `light`    `brightness`   `desiredLight`
   ----------------------- ----------- -------------- ----------------
-  Primera actualización    Pendiente    Pendiente       Pendiente
-  Segunda actualización    Pendiente    Pendiente       Pendiente
+  Primera actualización    Pendiente    Pendiente       50
+  Segunda actualización    Pendiente    Pendiente       50
 
-¿Qué información añade AWS en `/update/accepted` a la que publica el
-Argon?
+**¿Qué información añade AWS en `/update/accepted` a la que publica el Argon?**
+
+AWS devuelve una confirmación de que la actualización se ha aceptado y añade metadatos de la sombra. Entre ellos se encuentran `metadata`, con marcas temporales asociadas a los campos, `version`, que identifica la versión del documento y aumenta con las actualizaciones aceptadas, y `timestamp`, que indica el instante de la actualización. El estado comunicado por el dispositivo queda reflejado en `state.reported`.
 
 ## E04 - Control del LED mediante el estado deseado
 
@@ -99,14 +106,29 @@ Argon?
 
 ### Validación
 
--   ¿Qué campos contiene el mensaje `delta` y por qué no aparecen
-    `light` ni `brightness`?
--   ¿Cuánto tarda `reported.desiredLight` en coincidir con `desired` y
-    de qué depende?
--   Si se cambia `desired` con el Argon desconectado, ¿recibirá el
-    `delta` al reconectarse?
--   Consultar los tópicos `/shadow/get` en la documentación de AWS y
-    explicar para qué sirven.
+**1. ¿Qué campos contiene `delta` y por qué no aparecen `light` ni `brightness`?**
+
+El mensaje `delta` contiene los campos del estado `desired` que todavía no coinciden con los del estado `reported`. Por ejemplo, si se cambia la consigna a 80 y el dispositivo aún informa de otro valor, el delta incluye `desiredLight: 80`. No incluye `light` ni `brightness` porque representan la lectura del sensor y el brillo actual del LED, no diferencias del estado deseado que se deban aplicar.
+
+**2. ¿Cuánto tarda `reported.desiredLight` en coincidir con `desired` y de qué depende?**
+
+El Argon recibe la nueva consigna mediante `delta` y actualiza su variable `desiredLight`. Después debe publicar el estado `reported`. Como el programa publica periódicamente cada 10 segundos, el tiempo depende del momento en que llega el delta dentro de ese ciclo: en condiciones normales, puede tardar hasta aproximadamente 10 segundos desde su recepción, más el tiempo de procesamiento y comunicación.
+
+**3. Si se cambia `desired` con el Argon desconectado, ¿recibirá el `delta` al reconectarse?**
+
+La sombra conserva el estado deseado mientras el dispositivo está desconectado, pero no se debe asumir que el mensaje MQTT `delta` se almacena como un mensaje pendiente para entregarlo posteriormente. Al reconectarse, el dispositivo debe recuperar el estado actual de la sombra, por ejemplo solicitándolo con `/shadow/get`, y aplicar el valor de `desired` que encuentre.
+
+**4. ¿Para qué sirven los tópicos `/shadow/get`?**
+
+Permiten solicitar a AWS IoT Core el documento actual de la sombra del dispositivo. Los tópicos asociados son:
+
+| Tópico | Función |
+|---|---|
+| `/shadow/get` | Solicita el estado actual de la sombra. |
+| `/shadow/get/accepted` | Devuelve el documento de la sombra cuando la solicitud se acepta. |
+| `/shadow/get/rejected` | Informa de que la solicitud ha sido rechazada. |
+
+Esta operación permite recuperar los estados `desired` y `reported`, por ejemplo después de un reinicio o de una desconexión.
 
 ## E05 - Recepción de temperaturas en Node-RED
 
@@ -124,12 +146,36 @@ Argon?
 
 ### Validación
 
--   ¿Qué recibiría el nodo `function` si se quitase el nodo `json` y qué
-    haría con ese mensaje?
--   ¿Por qué se comprueba el campo `group` si el tópico MQTT ya incluye
-    el identificador del grupo?
--   Comprobar que los mensajes válidos conservan `group`, `seq` y
-    `source`, y que `msg.payload` contiene la temperatura como número.
+**1. ¿Qué recibiría el nodo `function` si se quitase el nodo `json` y qué haría con ese mensaje?**
+
+El nodo `mqtt in` entrega el contenido recibido como texto JSON. Sin el nodo `json`, `msg.payload` seguiría siendo una cadena (`string`) y no un objeto JavaScript. Por ello, la comprobación inicial del código del nodo `function` detectaría que `data` no es un objeto:
+
+```javascript
+if (typeof data !== "object" || data === null) {
+    error = "payload no es un objeto: falta el nodo json";
+}
+```
+
+A continuación, el código ejecutaría `node.warn(error)` y devolvería `null`. Node-RED mostraría la advertencia en Debug y descartaría el mensaje, por lo que no llegaría a los nodos siguientes.
+
+**2. ¿Por qué se comprueba el campo `group` si el tópico MQTT ya incluye el identificador del grupo?**
+
+El tópico identifica el canal por el que llega el mensaje, mientras que `group` identifica al grupo declarado dentro de los propios datos. Comprobar ambos permite detectar errores de configuración o mensajes cuyo contenido no corresponde con el tópico. Por ejemplo, un mensaje recibido en el tópico de `G09-2627` pero cuyo JSON contiene `group: "G08-2627"` se rechaza porque el identificador no coincide con `GROUP_ID`.
+
+**3. Comprobación de los mensajes válidos.**
+
+Después de validar el mensaje, el nodo `function` conserva `group`, `seq` y `source` como propiedades de `msg` y asigna la temperatura numérica a `msg.payload`. La estructura resultante es equivalente a:
+
+```json
+{
+  "group": "G09-2627",
+  "seq": 12,
+  "source": "sensor",
+  "payload": 24.6
+}
+```
+
+La captura de Debug debe mostrar al menos tres mensajes reales y permitir comprobar esos campos. Los valores de temperatura y `seq` deben corresponder a las lecturas obtenidas durante la ejecución.
 
 ## E06 - Filtrado de temperaturas
 
