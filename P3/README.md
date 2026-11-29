@@ -116,9 +116,7 @@ El Argon recibe la nueva consigna mediante `delta` y actualiza su variable `desi
 
 La sombra conserva el estado deseado mientras el dispositivo está desconectado, pero no se debe asumir que el mensaje MQTT `delta` se almacena como un mensaje pendiente para entregarlo posteriormente. Al reconectarse, el dispositivo debe recuperar el estado actual de la sombra, por ejemplo solicitándolo con `/shadow/get`, y aplicar el valor de `desired` que encuentre.
 
-**4. ¿Para qué sirven los tópicos `/shadow/get`?**
-
-Permiten solicitar a AWS IoT Core el documento actual de la sombra del dispositivo. Los tópicos asociados son:
+Los tópicos `shadow/get` permiten solicitar a AWS IoT Core el documento actual de la sombra del dispositivo. Los tópicos asociados son:
 
 | Tópico | Función |
 |---|---|
