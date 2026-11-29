@@ -67,7 +67,8 @@ sensor cubierto y con el sensor iluminado.
 
 ### Evidencias
 
--   ![Actualizaciones aceptadas de la sombra](evidencias/E03-shadow.png)
+-   ![Actualizaciones aceptadas de la sombra](evidencias/E03-shadow1.png)
+-   ![Actualizaciones aceptadas de la sombra](evidencias/E03-shadow2.png)
 
 ### Validación
 
