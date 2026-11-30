@@ -1,0 +1,221 @@
+[
+    {
+        "id": "c3ff951614bf27cc",
+        "type": "group",
+        "z": "1282cb8f431cbbef",
+        "name": "E06",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "2d0a34886a917902",
+            "da5548aa963c449e",
+            "a6ad1123fd87ff51",
+            "14d4591c98e0d3ef"
+        ],
+        "x": 188,
+        "y": 213,
+        "w": 1058,
+        "h": 248
+    },
+    {
+        "id": "2d0a34886a917902",
+        "type": "function",
+        "z": "1282cb8f431cbbef",
+        "g": "c3ff951614bf27cc",
+        "name": "function 2",
+        "func": "// Nodo function de E06, con una salida: primero la orden y despues el dato.\nconst control = {\n    topic: \"control\",\n    payload: msg.payload > 30 ? \"open\" : \"close\",\n    group: msg.group,\n    seq: msg.seq\n};\nreturn [[control, msg]];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 800,
+        "y": 420,
+        "wires": [
+            [
+                "da5548aa963c449e"
+            ]
+        ]
+    },
+    {
+        "id": "da5548aa963c449e",
+        "type": "gate",
+        "z": "1282cb8f431cbbef",
+        "g": "c3ff951614bf27cc",
+        "name": "",
+        "controlTopic": "control",
+        "defaultState": "closed",
+        "openCmd": "open",
+        "closeCmd": "close",
+        "toggleCmd": "toggle",
+        "defaultCmd": "default",
+        "statusCmd": "status",
+        "persist": false,
+        "storeName": "memory",
+        "x": 970,
+        "y": 420,
+        "wires": [
+            [
+                "a6ad1123fd87ff51"
+            ]
+        ]
+    },
+    {
+        "id": "a6ad1123fd87ff51",
+        "type": "debug",
+        "z": "1282cb8f431cbbef",
+        "g": "c3ff951614bf27cc",
+        "name": "E06 salida",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1130,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "14d4591c98e0d3ef",
+        "type": "group",
+        "z": "1282cb8f431cbbef",
+        "g": "c3ff951614bf27cc",
+        "name": "E05",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "bfed0fa7d42cbeb5",
+            "8c62673a1de5a5d6",
+            "f2db296bd7d4a540",
+            "89898aad4f6d1153"
+        ],
+        "x": 214,
+        "y": 239,
+        "w": 912,
+        "h": 82
+    },
+    {
+        "id": "bfed0fa7d42cbeb5",
+        "type": "function",
+        "z": "1282cb8f431cbbef",
+        "g": "14d4591c98e0d3ef",
+        "name": "function 1",
+        "func": "// Nodo function de E05: valida la observacion y deja la temperatura en payload.\nconst GROUP_ID = \"G09-2627\"; // El mismo grupo que en el programa del Argon\nconst data = msg.payload; // El nodo json anterior lo ha convertido en objeto\nlet error = null;\nif (typeof data !== \"object\" || data === null) {\n    error = \"payload no es un objeto: falta el nodo json\";\n} else if (data.group !== GROUP_ID) {\n    error = \"grupo \" + data.group + \" distinto de \" + GROUP_ID;\n} else if (typeof data.temperature !== \"number\" || !Number.isFinite(data.temperature)) {\n    error = \"temperature no es un numero\";\n} else if (!Number.isInteger(data.seq) || data.seq < 0) {\n    error = \"seq no es un entero\";\n} else if (![\"sensor\", \"simulated\"].includes(data.source)) {\n    error = \"source no es sensor ni simulated\";\n}\nif (error) {\n    node.warn(error); // Indica en Debug por que se descarta el mensaje\n    return null;\n}\nmsg.group = data.group;\nmsg.seq = data.seq;\nmsg.source = data.source;\nmsg.payload = data.temperature;\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 280,
+        "wires": [
+            [
+                "f2db296bd7d4a540",
+                "2d0a34886a917902"
+            ]
+        ]
+    },
+    {
+        "id": "8c62673a1de5a5d6",
+        "type": "json",
+        "z": "1282cb8f431cbbef",
+        "g": "14d4591c98e0d3ef",
+        "name": "",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 630,
+        "y": 280,
+        "wires": [
+            [
+                "bfed0fa7d42cbeb5"
+            ]
+        ]
+    },
+    {
+        "id": "f2db296bd7d4a540",
+        "type": "debug",
+        "z": "1282cb8f431cbbef",
+        "g": "14d4591c98e0d3ef",
+        "name": "E05",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1030,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "89898aad4f6d1153",
+        "type": "mqtt in",
+        "z": "1282cb8f431cbbef",
+        "g": "14d4591c98e0d3ef",
+        "name": "",
+        "topic": "IR2131/2627/G09/P3/temperature",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "fcc81caaf45f8fd2",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 380,
+        "y": 280,
+        "wires": [
+            [
+                "8c62673a1de5a5d6"
+            ]
+        ]
+    },
+    {
+        "id": "fcc81caaf45f8fd2",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "172.31.19.198",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "f19254877ec1d61b",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-simple-gate": "0.5.2"
+        }
+    }
+]
