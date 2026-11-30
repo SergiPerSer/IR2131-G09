@@ -158,20 +158,6 @@ A continuación, el código ejecutaría `node.warn(error)` y devolvería `null`.
 
 El tópico identifica el canal por el que llega el mensaje, mientras que `group` identifica al grupo declarado dentro de los propios datos. Comprobar ambos permite detectar errores de configuración o mensajes cuyo contenido no corresponde con el tópico. Por ejemplo, un mensaje recibido en el tópico de `G09-2627` pero cuyo JSON contiene `group: "G08-2627"` se rechaza porque el identificador no coincide con `GROUP_ID`.
 
-**3. Comprobación de los mensajes válidos.**
-
-Después de validar el mensaje, el nodo `function` conserva `group`, `seq` y `source` como propiedades de `msg` y asigna la temperatura numérica a `msg.payload`. La estructura resultante es equivalente a:
-
-```json
-{
-  "group": "G09-2627",
-  "seq": 12,
-  "source": "sensor",
-  "payload": 24.6
-}
-```
-
-La captura de Debug debe mostrar al menos tres mensajes reales y permitir comprobar esos campos. Los valores de temperatura y `seq` deben corresponder a las lecturas obtenidas durante la ejecución.
 
 ## E06 - Filtrado de temperaturas
 
