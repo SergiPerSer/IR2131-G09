@@ -203,10 +203,10 @@ El filtro debe dejar pasar únicamente temperaturas mayores que 30 °C.
 
 Anotar al menos dos medias y la hora en que se han generado.
 
-    Media    Hora
+   | Media |   |Hora|
   ----------- -----------
-   24.833      16.15
-   25          16.16
+   |24.833|      |16.15|
+   |25|          |16.16|
 
 
 Con una publicación cada 10 segundos, ¿cuántas lecturas entran en cada
