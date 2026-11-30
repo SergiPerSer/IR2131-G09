@@ -229,11 +229,9 @@ En una publicacion cada 10 segundos solo entra una lectura en cada media. Porque
 ### Validación
 
 -   Anotar el último valor de temperatura y el `seq` que aparecen en el
-    panel.
+    panel. Seq: 504 Valor: 25 Cº
 -   ¿Qué información aporta la gráfica de los últimos 10 minutos que no
-    proporciona el indicador de la última temperatura?
--   Comprobar que el texto del panel muestra el origen del mensaje
-    (`sensor` o `simulated`) y su secuencia.
+    proporciona el indicador de la última temperatura? La evolución de la temperatura en el tiempo y la hora a la que se registra dicha temperatura
 
 ## E09 - Alertas en el panel
 
