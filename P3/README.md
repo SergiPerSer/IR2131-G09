@@ -203,15 +203,15 @@ El filtro debe dejar pasar únicamente temperaturas mayores que 30 °C.
 
 Anotar al menos dos medias y la hora en que se han generado.
 
-   | Media |   |Hora|
-  ----------- -----------
-   |24.833|      |16.15|
-   |25|          |16.16|
-
+| Media | Hora |
+| :---: | :---: |
+| 24.833 | 16.15 |
+| 25 | 16.16 |
 
 Con una publicación cada 10 segundos, ¿cuántas lecturas entran en cada
 media? ¿Por qué la media no se calcula utilizando la salida del filtro
 de E06?
+En una publicacion cada 10 segundos solo entra una lectura en cada media. Porque solo usa las temperaturas que pasan de 30ºC
 
 ## E08 - Panel de visualización
 
