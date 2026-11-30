@@ -179,10 +179,10 @@ E06.
 
    Temperatura     `seq`     ¿Pasa el filtro?
   ------------- ----------- ------------------
-      29 °C      Pendiente          No
-      30 °C      Pendiente          No
-      31 °C      Pendiente          Sí
-      29 °C      Pendiente          No
+      29 °C          159          No
+      30 °C          160          No
+      31 °C          161          Sí
+      29 °C          162          No
 
 El filtro debe dejar pasar únicamente temperaturas mayores que 30 °C.
 
