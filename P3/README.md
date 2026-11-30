@@ -177,7 +177,7 @@ La prueba indicada en el enunciado utiliza la secuencia `29,30,31,29`.
 Completar la tabla según los mensajes observados en los Debug de E05 y
 E06.
 
-   Temperatura     `seq`     ¿Pasa el filtro?
+    Temperatura     `seq`     ¿Pasa el filtro?
   ------------- ----------- ------------------
       29 °C          159          No
       30 °C          160          No
@@ -203,10 +203,11 @@ El filtro debe dejar pasar únicamente temperaturas mayores que 30 °C.
 
 Anotar al menos dos medias y la hora en que se han generado.
 
-     Media    Hora
+    Media    Hora
   ----------- -----------
    24.833      16.15
    25          16.16
+
 
 Con una publicación cada 10 segundos, ¿cuántas lecturas entran en cada
 media? ¿Por qué la media no se calcula utilizando la salida del filtro
