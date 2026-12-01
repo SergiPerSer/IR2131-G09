@@ -256,27 +256,3 @@ La prueba indicada utiliza la secuencia `34,35,36,34`.
 El panel muestra el estado NORMAL porque la condición es que el payload sea mayor que 35
 -   ¿Qué ocurriría si el flujo no tuviera la rama `otherwise`?
 Que una vez saltase la alerta, el estado no cambiaría
-
-------------------------------------------------------------------------
-
-## Contribución de los integrantes
-
-  Integrante     Contribución principal
-  -------------- ------------------------
-  Integrante 1   Pendiente
-  Integrante 2   Pendiente
-  Integrante 3   Pendiente
-
-## Uso de inteligencia artificial
-
-El uso de herramientas de IA generativa se documenta en [IA.md](IA.md),
-indicando la herramienta, el ejercicio, la finalidad y los prompts
-utilizados. Si no se han utilizado estas herramientas, se indicará
-expresamente en ese archivo.
-
-## Declaración de autoría
-
-Declaramos que hemos realizado, ejecutado y comprobado las tareas y las
-evidencias de este cuaderno de campo. Hemos declarado en IA.md cualquier
-uso de IA generativa. Todos los integrantes comprendemos el
-funcionamiento de la solución que entregamos.
