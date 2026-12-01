@@ -5,7 +5,7 @@
 
 ## E01 - Conexión del Argon con AWS IoT Core
 
-**Estado:** Pendiente
+**Estado:** Realizado
 
 ### Artefactos
 
@@ -32,7 +32,7 @@ En la configuración de Mosquitto utilizada en la Práctica 2 no se exigía esa 
 
 ## E02 - Regulación del LED según la luz ambiental
 
-**Estado:** Pendiente
+**Estado:** Realizado
 
 ### Artefactos
 
@@ -63,7 +63,7 @@ La respuesta sería más lenta. Con un periodo de 200 ms se realizan cinco actua
 
 ## E03 - Publicación del estado en la sombra
 
-**Estado:** Pendiente
+**Estado:** Realizado
 
 ### Artefactos
 
@@ -90,7 +90,7 @@ AWS devuelve una confirmación de que la actualización se ha aceptado y añade 
 
 ## E04 - Control del LED mediante el estado deseado
 
-**Estado:** Pendiente
+**Estado:** Realizado
 
 ### Artefactos
 
@@ -128,7 +128,7 @@ Esta operación permite recuperar los estados `desired` y `reported`, por ejempl
 
 ## E05 - Recepción de temperaturas en Node-RED
 
-**Estado:** Pendiente
+**Estado:** Realizado
 
 ### Artefactos
 
@@ -161,7 +161,7 @@ El tópico identifica el canal por el que llega el mensaje, mientras que `group`
 
 ## E06 - Filtrado de temperaturas
 
-**Estado:** Pendiente
+**Estado:** Realizado
 
 ### Artefactos
 
@@ -188,7 +188,7 @@ El filtro debe dejar pasar únicamente temperaturas mayores que 30 °C.
 
 ## E07 - Promedios temporales
 
-**Estado:** Pendiente
+**Estado:** Realizado
 
 ### Artefactos
 
@@ -215,7 +215,7 @@ En una publicacion cada 10 segundos solo entra una lectura en cada media. Porque
 
 ## E08 - Panel de visualización
 
-**Estado:** Pendiente
+**Estado:** Realizado
 
 ### Artefactos
 
@@ -235,7 +235,7 @@ En una publicacion cada 10 segundos solo entra una lectura en cada media. Porque
 
 ## E09 - Alertas en el panel
 
-**Estado:** Pendiente
+**Estado:** Realizado
 
 ### Artefactos
 
@@ -253,9 +253,9 @@ En una publicacion cada 10 segundos solo entra una lectura en cada media. Porque
 La prueba indicada utiliza la secuencia `34,35,36,34`.
 
 -   ¿Qué muestra el panel cuando la temperatura es de 35 °C y por qué?
+El panel muestra el estado NORMAL porque la condición es que el payload sea mayor que 35
 -   ¿Qué ocurriría si el flujo no tuviera la rama `otherwise`?
--   Comprobar que la alerta se activa para valores mayores que 35 °C y
-    se retira para valores iguales o inferiores a 35 °C.
+Que una vez saltase la alerta, el estado no cambiaría
 
 ------------------------------------------------------------------------
 
