@@ -41,7 +41,7 @@ En la configuración de Mosquitto utilizada en la Práctica 2 no se exigía esa 
 ### Evidencias
 
 -   [Vídeo de la prueba con el sensor, el LED y la identificación del
-    grupo](ENLACE_AL_VIDEO)
+    grupo](https://drive.google.com/file/d/17oxoV9ZDBTjEMJiSMtRX26MOE4BiPx0F/view?usp=drive_link)
 
 ### Validación
 
