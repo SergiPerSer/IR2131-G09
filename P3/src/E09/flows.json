@@ -1,0 +1,730 @@
+[
+    {
+        "id": "1282cb8f431cbbef",
+        "type": "tab",
+        "label": "P3-G09-2627",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "3b3db6203d47aa34",
+        "type": "group",
+        "z": "1282cb8f431cbbef",
+        "g": "d86d5e5fa7b1dfb8",
+        "name": "E08",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "3ea4dcce0150848f",
+            "9b727003d5d61305",
+            "38cbee89decca717",
+            "ee086c821d90bc2f",
+            "4b87fe1301d10518",
+            "e1f8297d198edb76",
+            "cdc4271fa23e7172"
+        ],
+        "x": 136,
+        "y": 33,
+        "w": 1250,
+        "h": 708
+    },
+    {
+        "id": "ee086c821d90bc2f",
+        "type": "group",
+        "z": "1282cb8f431cbbef",
+        "g": "3b3db6203d47aa34",
+        "name": "E07",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "592a7a7966ae4f43",
+            "7fa69152d815bf10",
+            "b46acc4f2b09ccd1",
+            "c3ff951614bf27cc"
+        ],
+        "x": 162,
+        "y": 59,
+        "w": 1110,
+        "h": 428
+    },
+    {
+        "id": "c3ff951614bf27cc",
+        "type": "group",
+        "z": "1282cb8f431cbbef",
+        "g": "ee086c821d90bc2f",
+        "name": "E06",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "2d0a34886a917902",
+            "da5548aa963c449e",
+            "a6ad1123fd87ff51",
+            "14d4591c98e0d3ef"
+        ],
+        "x": 188,
+        "y": 213,
+        "w": 1058,
+        "h": 248
+    },
+    {
+        "id": "14d4591c98e0d3ef",
+        "type": "group",
+        "z": "1282cb8f431cbbef",
+        "g": "c3ff951614bf27cc",
+        "name": "E05",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "bfed0fa7d42cbeb5",
+            "8c62673a1de5a5d6",
+            "f2db296bd7d4a540",
+            "89898aad4f6d1153"
+        ],
+        "x": 214,
+        "y": 239,
+        "w": 912,
+        "h": 82
+    },
+    {
+        "id": "d86d5e5fa7b1dfb8",
+        "type": "group",
+        "z": "1282cb8f431cbbef",
+        "name": "E09",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "d08e2195225bf2b1",
+            "3b3db6203d47aa34"
+        ],
+        "x": 110,
+        "y": 7,
+        "w": 1556,
+        "h": 760
+    },
+    {
+        "id": "bfed0fa7d42cbeb5",
+        "type": "function",
+        "z": "1282cb8f431cbbef",
+        "g": "14d4591c98e0d3ef",
+        "name": "function 1",
+        "func": "// Nodo function de E05: valida la observacion y deja la temperatura en payload.\nconst GROUP_ID = \"G09-2627\"; // El mismo grupo que en el programa del Argon\nconst data = msg.payload; // El nodo json anterior lo ha convertido en objeto\nlet error = null;\nif (typeof data !== \"object\" || data === null) {\n    error = \"payload no es un objeto: falta el nodo json\";\n} else if (data.group !== GROUP_ID) {\n    error = \"grupo \" + data.group + \" distinto de \" + GROUP_ID;\n} else if (typeof data.temperature !== \"number\" || !Number.isFinite(data.temperature)) {\n    error = \"temperature no es un numero\";\n} else if (!Number.isInteger(data.seq) || data.seq < 0) {\n    error = \"seq no es un entero\";\n} else if (![\"sensor\", \"simulated\"].includes(data.source)) {\n    error = \"source no es sensor ni simulated\";\n}\nif (error) {\n    node.warn(error); // Indica en Debug por que se descarta el mensaje\n    return null;\n}\nmsg.group = data.group;\nmsg.seq = data.seq;\nmsg.source = data.source;\nmsg.payload = data.temperature;\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 280,
+        "wires": [
+            [
+                "f2db296bd7d4a540",
+                "2d0a34886a917902",
+                "592a7a7966ae4f43",
+                "3ea4dcce0150848f",
+                "9b727003d5d61305",
+                "38cbee89decca717",
+                "4b87fe1301d10518"
+            ]
+        ]
+    },
+    {
+        "id": "8c62673a1de5a5d6",
+        "type": "json",
+        "z": "1282cb8f431cbbef",
+        "g": "14d4591c98e0d3ef",
+        "name": "",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 630,
+        "y": 280,
+        "wires": [
+            [
+                "bfed0fa7d42cbeb5"
+            ]
+        ]
+    },
+    {
+        "id": "f2db296bd7d4a540",
+        "type": "debug",
+        "z": "1282cb8f431cbbef",
+        "g": "14d4591c98e0d3ef",
+        "name": "E05",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1030,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "89898aad4f6d1153",
+        "type": "mqtt in",
+        "z": "1282cb8f431cbbef",
+        "g": "14d4591c98e0d3ef",
+        "name": "",
+        "topic": "IR2131/2627/G09/P3/temperature",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "ee5dd2582beea413",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 380,
+        "y": 280,
+        "wires": [
+            [
+                "8c62673a1de5a5d6"
+            ]
+        ]
+    },
+    {
+        "id": "2d0a34886a917902",
+        "type": "function",
+        "z": "1282cb8f431cbbef",
+        "g": "c3ff951614bf27cc",
+        "name": "function 2",
+        "func": "// Nodo function de E06, con una salida: primero la orden y despues el dato.\nconst control = {\n    topic: \"control\",\n    payload: msg.payload > 30 ? \"open\" : \"close\",\n    group: msg.group,\n    seq: msg.seq\n};\nreturn [[control, msg]];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 800,
+        "y": 420,
+        "wires": [
+            [
+                "da5548aa963c449e"
+            ]
+        ]
+    },
+    {
+        "id": "da5548aa963c449e",
+        "type": "gate",
+        "z": "1282cb8f431cbbef",
+        "g": "c3ff951614bf27cc",
+        "name": "",
+        "controlTopic": "control",
+        "defaultState": "closed",
+        "openCmd": "open",
+        "closeCmd": "close",
+        "toggleCmd": "toggle",
+        "defaultCmd": "default",
+        "statusCmd": "status",
+        "persist": false,
+        "storeName": "memory",
+        "x": 970,
+        "y": 420,
+        "wires": [
+            [
+                "a6ad1123fd87ff51"
+            ]
+        ]
+    },
+    {
+        "id": "a6ad1123fd87ff51",
+        "type": "debug",
+        "z": "1282cb8f431cbbef",
+        "g": "c3ff951614bf27cc",
+        "name": "E06 salida",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1130,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "592a7a7966ae4f43",
+        "type": "aggregator",
+        "z": "1282cb8f431cbbef",
+        "g": "ee086c821d90bc2f",
+        "name": "",
+        "topic": "",
+        "intervalCount": 1,
+        "intervalUnits": "m",
+        "submitIncompleteInterval": false,
+        "submitPerTopic": false,
+        "aggregationType": "mean",
+        "x": 730,
+        "y": 100,
+        "wires": [
+            [
+                "7fa69152d815bf10"
+            ]
+        ]
+    },
+    {
+        "id": "7fa69152d815bf10",
+        "type": "change",
+        "z": "1282cb8f431cbbef",
+        "g": "ee086c821d90bc2f",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "group",
+                "pt": "msg",
+                "to": "G09-2627",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "meanTemperature",
+                "pt": "msg",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 940,
+        "y": 100,
+        "wires": [
+            [
+                "b46acc4f2b09ccd1"
+            ]
+        ]
+    },
+    {
+        "id": "b46acc4f2b09ccd1",
+        "type": "debug",
+        "z": "1282cb8f431cbbef",
+        "g": "ee086c821d90bc2f",
+        "name": "E07 media",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1150,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "3ea4dcce0150848f",
+        "type": "ui-gauge",
+        "z": "1282cb8f431cbbef",
+        "g": "3b3db6203d47aa34",
+        "name": "temperatura",
+        "group": "99eb1cd45ca0d6fe",
+        "order": 1,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-34",
+        "gstyle": "needle",
+        "title": "temperatura",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "Cº",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "50",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 710,
+        "y": 600,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9b727003d5d61305",
+        "type": "ui-chart",
+        "z": "1282cb8f431cbbef",
+        "g": "3b3db6203d47aa34",
+        "group": "99eb1cd45ca0d6fe",
+        "name": "",
+        "label": "Ultimos 10 minutos",
+        "order": 9007199254740991,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "10",
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 710,
+        "y": 640,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "38cbee89decca717",
+        "type": "ui-text",
+        "z": "1282cb8f431cbbef",
+        "g": "3b3db6203d47aa34",
+        "group": "99eb1cd45ca0d6fe",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Ultimo mensaje",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "source & \" | seq \" & $string(seq)",
+        "valueType": "jsonata",
+        "x": 700,
+        "y": 700,
+        "wires": []
+    },
+    {
+        "id": "4b87fe1301d10518",
+        "type": "switch",
+        "z": "1282cb8f431cbbef",
+        "g": "3b3db6203d47aa34",
+        "name": "",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "gt",
+                "v": "35",
+                "vt": "num"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "x": 1030,
+        "y": 640,
+        "wires": [
+            [
+                "e1f8297d198edb76"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "e1f8297d198edb76",
+        "type": "change",
+        "z": "1282cb8f431cbbef",
+        "g": "3b3db6203d47aa34",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "ALERTA: más de 35ºC",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "ui_update.color",
+                "pt": "msg",
+                "to": "red",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1280,
+        "y": 540,
+        "wires": [
+            [
+                "d08e2195225bf2b1"
+            ]
+        ]
+    },
+    {
+        "id": "cdc4271fa23e7172",
+        "type": "change",
+        "z": "1282cb8f431cbbef",
+        "g": "3b3db6203d47aa34",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "NORMAL",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "ui_update.color",
+                "pt": "msg",
+                "to": "green",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1280,
+        "y": 700,
+        "wires": [
+            [
+                "d08e2195225bf2b1"
+            ]
+        ]
+    },
+    {
+        "id": "d08e2195225bf2b1",
+        "type": "ui-text",
+        "z": "1282cb8f431cbbef",
+        "g": "d86d5e5fa7b1dfb8",
+        "group": "99eb1cd45ca0d6fe",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Estado",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": true,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1580,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "ee5dd2582beea413",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "172.31.19.198",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "99eb1cd45ca0d6fe",
+        "type": "ui-group",
+        "name": "Temperatura",
+        "page": "6ec73f991f973770",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "6ec73f991f973770",
+        "type": "ui-page",
+        "name": "IR2131-G09-2627",
+        "ui": "e9021607addbe7b9",
+        "path": "/p3",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "e75ca575f40b9afe",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "e9021607addbe7b9",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "e75ca575f40b9afe",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "fe94dac7a465f71b",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-simple-gate": "0.5.2",
+            "node-red-contrib-aggregator": "2.0.0",
+            "@flowfuse/node-red-dashboard": "1.37.0"
+        }
+    }
+]
