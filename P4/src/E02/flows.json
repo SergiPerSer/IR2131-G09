@@ -1,0 +1,165 @@
+[
+    {
+        "id": "7184381b1dd75d2c",
+        "type": "tab",
+        "label": "P4-G09-2627",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "c9a40ecdfa3801d1",
+        "type": "group",
+        "z": "7184381b1dd75d2c",
+        "name": "E02",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "6e5f195556db8afc",
+            "2e92bf9c231c909b",
+            "8c46cf7acaf531bc",
+            "8097a1972b1951d7",
+            "3e7180510505920d"
+        ],
+        "x": 34,
+        "y": 479,
+        "w": 1232,
+        "h": 82
+    },
+    {
+        "id": "6e5f195556db8afc",
+        "type": "debug",
+        "z": "7184381b1dd75d2c",
+        "g": "c9a40ecdfa3801d1",
+        "name": "E02 Kafka",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1150,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "2e92bf9c231c909b",
+        "type": "function",
+        "z": "7184381b1dd75d2c",
+        "g": "c9a40ecdfa3801d1",
+        "name": "Enviar a Kafka",
+        "func": "// Nodo function \"Enviar a Kafka\", pestana \"En mensaje\": envia un registro.\nconst producer = context.get(\"producer\");\ntry {\n    await producer.connect();  // No hace nada si ya esta conectado\n    const result = await producer.send({\n        topic: msg.topic,\n        acks: -1,  // Espera la confirmacion del broker\n        messages: [{ key: msg.key, value: msg.payload }]\n    });\n    msg.partition = result[0].partition;      // Particion en la que se ha escrito\n    msg.offset = Number(result[0].baseOffset);  // Posicion asignada por Kafka\n    node.status({ fill: \"green\", shape: \"dot\", text: \"offset \" + msg.offset });\n    return msg;\n} catch (err) {\n    node.status({ fill: \"red\", shape: \"ring\", text: \"error\" });\n    node.error(\"Kafka: \" + err.message, msg);\n    return null;\n}",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "// Nodo function \"Enviar a Kafka\", pestana \"Al inicio\": crea el productor.\nconst kafka = new kafkajs.Kafka({\n    clientId: \"IR2131-G09-2627\",\n    brokers: [\"172.31.28.121:9092\"],  // IPv4 privada de la instancia de P4\n    retry: { retries: 2 },\n    logLevel: kafkajs.logLevel.NOTHING  // Los errores se muestran en Debug\n});\ncontext.set(\"producer\", kafka.producer({ allowAutoTopicCreation: false }));\nnode.status({ fill: \"grey\", shape: \"ring\", text: \"sin enviar\" });",
+        "finalize": "// Nodo function \"Enviar a Kafka\", pestana \"Al final\": cierra la conexion.\nconst producer = context.get(\"producer\");\nif (producer) {\n    producer.disconnect().catch(() => { });\n}",
+        "libs": [
+            {
+                "var": "kafkajs",
+                "module": "kafkajs"
+            }
+        ],
+        "x": 900,
+        "y": 520,
+        "wires": [
+            [
+                "6e5f195556db8afc"
+            ]
+        ]
+    },
+    {
+        "id": "8c46cf7acaf531bc",
+        "type": "function",
+        "z": "7184381b1dd75d2c",
+        "g": "c9a40ecdfa3801d1",
+        "name": "Preparar Registro",
+        "func": "// Nodo function de E02: valida la observacion y prepara el registro de Kafka.\nconst GROUP_ID = \"G09-2627\";  // El mismo grupo que en el programa del Argon\nconst KAFKA_TOPIC = \"IR2131-G09-2627-temperature\";  // Topico creado en E01\nconst data = msg.payload;     // El nodo json anterior lo ha convertido en objeto\nlet error = null;\nif (typeof data !== \"object\" || data === null) {\n    error = \"payload no es un objeto: falta el nodo json\";\n} else if (data.group !== GROUP_ID) {\n    error = \"grupo \" + data.group + \" distinto de \" + GROUP_ID;\n} else if (typeof data.temperature !== \"number\" || !Number.isFinite(data.temperature)) {\n    error = \"temperature no es un numero\";\n} else if (!Number.isInteger(data.seq) || data.seq < 0) {\n    error = \"seq no es un entero\";\n} else if (!Number.isInteger(data.ts) || data.ts <= 0) {\n    error = \"ts no es una hora en segundos\";\n} else if (![\"sensor\", \"simulated\"].includes(data.source)) {\n    error = \"source no es sensor ni simulated\";\n}\nif (error) {\n    node.warn(error);  // Indica en Debug por que se descarta el mensaje\n    return null;\n}\nmsg.topic = KAFKA_TOPIC;             // Topico de Kafka de destino\nmsg.key = data.group;                // Clave del registro\nmsg.payload = JSON.stringify(data);  // Valor: el JSON del Argon, como texto\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 690,
+        "y": 520,
+        "wires": [
+            [
+                "2e92bf9c231c909b"
+            ]
+        ]
+    },
+    {
+        "id": "8097a1972b1951d7",
+        "type": "mqtt in",
+        "z": "7184381b1dd75d2c",
+        "g": "c9a40ecdfa3801d1",
+        "name": "",
+        "topic": "IR2131/2627/G09/P4/temperature",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "73efcfa5ab4d4435",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 200,
+        "y": 520,
+        "wires": [
+            [
+                "3e7180510505920d"
+            ]
+        ]
+    },
+    {
+        "id": "3e7180510505920d",
+        "type": "json",
+        "z": "7184381b1dd75d2c",
+        "g": "c9a40ecdfa3801d1",
+        "name": "",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 470,
+        "y": 520,
+        "wires": [
+            [
+                "8c46cf7acaf531bc"
+            ]
+        ]
+    },
+    {
+        "id": "73efcfa5ab4d4435",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "172.31.19.198",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    }
+]
