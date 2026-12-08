@@ -4,7 +4,7 @@
 SYSTEM_THREAD(ENABLED);
 
 const char* GROUP_ID = "G09-2627";
-const char* BROKER_HOST = "54.147.153.176";  // El mismo broker que en la Practica 3
+const char* BROKER_HOST = "54.160.215.52";  // El mismo broker que en la Practica 3
 const int MQTT_PORT = 1883;
 const char* TEMP_TOPIC = "IR2131/2627/G09/P4/temperature";
 const unsigned long READ_MS = 2000;       // Lectura del sensor
