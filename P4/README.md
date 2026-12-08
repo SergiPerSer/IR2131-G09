@@ -12,8 +12,8 @@
 - ![Descripción del tópico y registros](evidencias/E01-topic.png)
 
 ### Validacion
-- **Significado de `PartitionCount` y `ReplicationFactor`:** *[Completar a partir de `--describe`]*
-- **Persistencia al reiniciar el consumidor vs. MQTT:** *[Explicar por qué el consumidor vuelve a mostrar los 3 registros con `--from-beginning` y qué habría ocurrido con un suscriptor MQTT]*
+- **Significado de `PartitionCount` y `ReplicationFactor`:** PartitionCount deifne en cuántas partes se divide un topic para escalar y paralelizar, mientras que ReplicationFactor define cuántas copias de cada partición existen entre los brokers para resistir fallos
+- **Persistencia al reiniciar el consumidor vs. MQTT:** En este caso kafka almacena los registros de forma persistente en disco durante su tiempo de retención. Si se usa la flag --from-beginning se leerán los mensajes "retenidos" con el offset más antiguo disponible. En el caso de mqtt si no hay retención no se guardará ningún mensaje pero con la retención puesta solo se guardará el mensaje más reciente.
 
 ## E02 - Puente de MQTT a Kafka en Node-RED
 
@@ -28,9 +28,9 @@
 - ![Flujo y panel Debug en Node-RED](evidencias/E02-debug.png)
 
 ### Validacion
-- **Registro observado:** `seq = ...`, `offset = ...`
-- **Asignación de `seq` y `offset`:** *[Explicar quién asigna cada identificador y por qué sus valores no coinciden]*
-- **Efecto de configurar `acks = 0`:** *[Explicar qué cambiaría para el productor al enviar mensajes]*
+- **Registro observado:** `seq = 680`, `offset = 218`
+- **Asignación de `seq` y `offset`:** El broker de Kafka asigna el offset al escribir el registro en la partición y la secuencia es asignada por el propio argon particle dentro del codigo compilado. No coinciden porque son contadores de procesos totalmente independientes.
+- **Efecto de configurar `acks = 0`:** En el caso de que acks sea 0 no se espera confirmación de la recepción del mensaje. Como consecuencia los mensajes enviados poseen menor fiabilidad ya que el sistema no avisaría de pérdidas de información por problemas de conexión o de disco.
 
 ## E03 - Lectura del tópico con Spark
 
