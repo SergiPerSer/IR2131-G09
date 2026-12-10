@@ -12,7 +12,7 @@
 - ![Descripción del tópico y registros](evidencias/E01-topic.png)
 
 ### Validacion
-- **Significado de `PartitionCount` y `ReplicationFactor`:** PartitionCount deifne en cuántas partes se divide un topic para escalar y paralelizar, mientras que ReplicationFactor define cuántas copias de cada partición existen entre los brokers para resistir fallos
+- **Significado de `PartitionCount` y `ReplicationFactor`:** PartitionCount define en cuántas partes se divide un topic para escalar y paralelizar, mientras que ReplicationFactor define cuántas copias de cada partición existen entre los brokers para resistir fallos
 - **Persistencia al reiniciar el consumidor vs. MQTT:** En este caso kafka almacena los registros de forma persistente en disco durante su tiempo de retención. Si se usa la flag --from-beginning se leerán los mensajes "retenidos" con el offset más antiguo disponible. En el caso de mqtt si no hay retención no se guardará ningún mensaje pero con la retención puesta solo se guardará el mensaje más reciente.
 
 ## E02 - Puente de MQTT a Kafka en Node-RED
@@ -43,7 +43,7 @@
 - ![Lectura en streaming de la tabla e03](evidencias/E03-lectura.png)
 
 ### Validacion
-- **Observación seleccionada:** `seq = ...`, `offset = ...`, `event_time = ...`, `kafka_time = ...`
+- **Observación seleccionada:** `seq = 104`, `offset = 519`, `event_time = 2026-12-08 19:17:35`, `kafka_time = 2026-12-08 19:17:36.672`
 - **Diferencia entre `event_time` y `kafka_time`:** *[Indicar la diferencia observada y a qué etapa del sistema se debe]*
 - **Ausencia de registros anteriores en `e03`:** *[Explicar por qué no aparecen los mensajes previos al inicio de la consulta aunque sigan en Kafka]*
 
