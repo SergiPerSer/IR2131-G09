@@ -120,8 +120,8 @@
 | :--- | :--- | :--- |
 | `-5` | `2206` | `ANOMALY` |
 | `0` | `2208` | `NORMAL` |
-| `25` | `2209` | `NORMAL |
-| `50` | `2211` | `NORMAL |
+| `25` | `2209` | `NORMAL` |
+| `50` | `2211` | `NORMAL` |
 | `55` | `2213` | `ANOMALY` |
 
 - **Comportamiento en los extremos (`0` y `50`):** En los extremos tenemos una lectura NORMAL ya que en la lógica hemos incluido estos valores en el intervalo del F.when() antes del otherwise("ANOMALY"). 
