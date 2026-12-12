@@ -44,8 +44,8 @@
 
 ### Validacion
 - **Observación seleccionada:** `seq = 104`, `offset = 519`, `event_time = 2026-12-08 19:17:35`, `kafka_time = 2026-12-08 19:17:36.672`
-- **Diferencia entre `event_time` y `kafka_time`:** *[Indicar la diferencia observada y a qué etapa del sistema se debe]*
-- **Ausencia de registros anteriores en `e03`:** *[Explicar por qué no aparecen los mensajes previos al inicio de la consulta aunque sigan en Kafka]*
+- **Diferencia entre `event_time` y `kafka_time`:** La diferencia entre event_time y kafka_time es que event_time muestra el tiempo en el que el mensaje se leyó desde el argon. Mientras que kafka_time es el tiempo en el que kafka recibió el mensaje. Podemos observar que hay un ligero retardo de la transmisión del mensaje del argon a kafka.
+- **Ausencia de registros anteriores en `e03`:** Esto se debe a que en las definiciones iniciales read_topic() se inicializa con startingOffsets configurado a latest, por lo que la consulta solo muestra los ultimos mensajes de la consulta y no los anteriores a esta.
 
 ## E04 - Filtrado de temperaturas
 
@@ -62,10 +62,10 @@
 
 | Temperatura ($^\circ\text{C}$) | `seq` | ¿Pasa el filtro (`> 30`)? |
 | :--- | :--- | :--- |
-| `29` | *...* | *...* |
-| `30` | *...* | *...* |
-| `31` | *...* | *...* |
-| `29` | *...* | *...* |
+| `29` | `652` | `NO` |
+| `30` | `654` | `NO` |
+| `31` | `657` | `SI` |
+| `29` | `659` | `NO` |
 
 - **Disponibilidad de datos descartados vs. nodo `gate` (P3):** *[Responder si las temperaturas filtradas siguen disponibles para otras consultas en Spark y compararlo con el comportamiento del nodo `gate` en Node-RED]*
 
@@ -81,10 +81,10 @@
 
 ### Validacion
 - **Comprobación manual de una ventana terminada (`[inicio, fin)`):**
-  - Lecturas incluidas en `e03` (`seq` y temperaturas): *[Completar]*
-  - Media calculada manualmente vs. `avg_temperature` en `e05`: *[Completar]*
-- **Número de lecturas por ventana:** *[Indicar cuántas lecturas se esperaban publicando cada 2 s y cuántas aparecen realmente]*
-- **Actualización de la última fila:** *[Explicar por qué cambia la última fila de `e05` al volver a ejecutar la consulta]*
+  - Lecturas incluidas en `e03` (`seq` y temperaturas): Como podemos observar en la imagen adjuntada podemos ver que los valores en la tabla de e03 nos dan una media de 22.0 grados
+  - Media calculada manualmente vs. `avg_temperature` en `e05`: Cuando observamos la tabla superior, la de e05, observamos que ese intervalo tiene una media de 22.0 pero la ventana aun no se ha cerrado.
+- **Número de lecturas por ventana:** Se esperaba que cada ventana de 10s tenga 5 lecturas (10/2 --> 5), sin embargo, podemos observar que en la imagen n (numero de lecturas) es 2. Esto se debe a que la ventana aun no ha cerrado, por lo tanto, aún falta para que lleguen el resto de lecturas
+- **Actualización de la última fila:** La última fila cambia porque el outputMode utiliza el modo "complete", lo que significa que los valores se actualizan cuando llegan los mensajes de la ventana. Esto quiere decir que en una consulta n puede valer 2, sin embargo, en la siguiente valdrá 5 (el valor esperado) al haber recibido las nuevas lecturas y actualizado la variable.
 
 ## E06 - Promedios en ventanas deslizantes
 
