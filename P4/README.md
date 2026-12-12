@@ -3,7 +3,7 @@
 
 ## E01 - Tópico y registros en Kafka
 
-**Estado:** Pendiente
+**Estado:** Completado
 
 ### Artefactos
 - Sin código (comandos ejecutados en terminal SSH sobre el tópico `IR2131-G09-2627-temperature`)
@@ -17,7 +17,7 @@
 
 ## E02 - Puente de MQTT a Kafka en Node-RED
 
-**Estado:** Pendiente
+**Estado:** Completado
 
 ### Artefactos
 - [Proyecto Particle Workbench (Argon)](src/E02/)
@@ -34,7 +34,7 @@
 
 ## E03 - Lectura del tópico con Spark
 
-**Estado:** Pendiente
+**Estado:** Completado
 
 ### Artefactos
 - [Notebook, sección E03](src/P4.ipynb)
@@ -49,7 +49,7 @@
 
 ## E04 - Filtrado de temperaturas
 
-**Estado:** Pendiente
+**Estado:** Completado
 
 ### Artefactos
 - [Notebook, sección E04](src/P4.ipynb)
@@ -67,11 +67,11 @@
 | `31` | `657` | `SI` |
 | `29` | `659` | `NO` |
 
-- **Disponibilidad de datos descartados vs. nodo `gate` (P3):** *[Responder si las temperaturas filtradas siguen disponibles para otras consultas en Spark y compararlo con el comportamiento del nodo `gate` en Node-RED]*
+- **Disponibilidad de datos descartados vs. nodo `gate` (P3):** Los valores descartados siguen estando disponibles ya que el filtrado se hace sobre el Data Frame creado en este ejercicio sin alterar ningun valor de kafka ni del Data Frame original. En la práctica anterior el nodo gate bloquea el mensaje filtrado en esa línea pero no en el origen. Esto significa que los datos pueden ser accedidos por otro suscriptor sin el nodo gate bloqueando el tráfico de los mensajes no deseados. En resumen, los dos métodos son parecidos pero mientras que gate filtra mientras se mandan los datos, en kafka-spark los datos se filtran una vez recibidos.
 
 ## E05 - Promedios en ventanas de 10 s
 
-**Estado:** Pendiente
+**Estado:** Completado
 
 ### Artefactos
 - [Notebook, sección E05](src/P4.ipynb)
@@ -88,7 +88,7 @@
 
 ## E06 - Promedios en ventanas deslizantes
 
-**Estado:** Pendiente
+**Estado:** Completado
 
 ### Artefactos
 - [Notebook, sección E06](src/P4.ipynb)
@@ -105,7 +105,7 @@
 
 ## E07 - Detección de anomalías
 
-**Estado:** Pendiente
+**Estado:** Completado
 
 ### Artefactos
 - [Notebook, sección E07](src/P4.ipynb)
@@ -118,14 +118,14 @@
 
 | Temperatura ($^\circ\text{C}$) | `seq` | `status` |
 | :--- | :--- | :--- |
-| `-5` | `2206` | *...* |
-| `0` | `2208` | *...* |
-| `25` | `2209` | *...* |
-| `50` | *...* | *...* |
-| `55` | *...* | *...* |
+| `-5` | `2206` | `ANOMALY` |
+| `0` | `2208` | `NORMAL` |
+| `25` | `2209` | `NORMAL |
+| `50` | `2211` | `NORMAL |
+| `55` | `2213` | `ANOMALY` |
 
-- **Comportamiento en los extremos (`0` y `50`):** *[Indicar qué estado reciben y qué parte exacta de la condición lo determina]*
-- **Descarte de lecturas no válidas del sensor físico:** *[Explicar en qué punto exacto del recorrido (Argon, MQTT, Node-RED o Kafka) se descartan los fallos de lectura del DHT11]*
+- **Comportamiento en los extremos (`0` y `50`):** En los extremos tenemos una lectura NORMAL ya que en la lógica hemos incluido estos valores en el intervalo del F.when() antes del otherwise("ANOMALY"). 
+- **Descarte de lecturas no válidas del sensor físico:** En el Argon Particle, no se publica hasta que la condición sensorok sea verdadera. En el caso de que llegara un JASON mal formado a Node-RED se descartaría en el bloque "Preparar registro", enviando null si hubiera algún problema
 
 ---
 
@@ -133,8 +133,7 @@
 
 | Integrante | Contribución principal |
 | :--- | :--- |
-| *Integrante 1* | *Completar* |
-| *Integrante 2* | *Completar* |
-| *Integrante 3* | *Completar* |
+| *Sergi Pérez Serra* | *Programación y redacción del README.md* |
+| *Luis Cobos Pérez* | *Programación y redacción del README.md* |
 
 Declaramos que hemos realizado, ejecutado y comprobado las tareas y las evidencias de este cuaderno de campo. Hemos declarado en IA.md cualquier uso de IA generativa. Todos los integrantes comprendemos el funcionamiento de la solución que entregamos.
