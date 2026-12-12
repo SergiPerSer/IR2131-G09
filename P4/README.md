@@ -98,10 +98,10 @@
 
 ### Validacion
 - **Pertenencia de una lectura a múltiples ventanas:**
-  - Lectura seleccionada de `e03`: `seq = ...`, `event_time = ...`
-  - Ventana 1 en `e06`: `[..., ...)`
-  - Ventana 2 en `e06`: `[..., ...)`
-- **Frecuencia de ventanas por minuto:** *[Indicar cuántas ventanas por minuto genera E06 frente a E05]*
+  - Lectura seleccionada de `e03`: `seq = 1428`, `event_time = 2026-12-08 20:01:17`
+  - Ventana 1 en `e06`: `[ 2026-12-08 20:01:15, 2026-12-08 20:01:25)`
+  - Ventana 2 en `e06`: `[ 2026-12-08 20:01:10, 2026-12-08 20:01:20)`
+- **Frecuencia de ventanas por minuto:** E06 produce 12 ventanas por minuto mientras que E05 produce 6 ventanas por minuto (la mitad). Esto se debe a que e05 produce ventanas fijas cada 10segundos mientras que e06 produce ventanas de 10segundos cada 5 segundos.
 
 ## E07 - Detección de anomalías
 
